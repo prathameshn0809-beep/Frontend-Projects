@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance Tracker</title>
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --background: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background-color: #4338ca;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: #f1f5f9;
+            font-weight: 600;
+        }
+
+        .amount {
+            font-weight: bold;
+            color: #0f172a;
+        }
+
+        /* Category Badges */
+        .badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .badge.food { background: #fee2e2; color: #ef4444; }
+        .badge.entertainment { background: #fef3c7; color: #d97706; }
+        .badge.transport { background: #e0f2fe; color: #0284c7; }
+        .badge.rent-bills { background: #e0f2fe; color: #4f46e5; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>💰 Personal Finance Tracker</h2>
+        
+        <div class="card">
+            <h3>Add New Expense</h3>
+            <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Form submitted! Connect Java backend to save to database.');">
+                <div class="form-group">
+                    <label for="title">Item Description</label>
+                    <input type="text" id="title" name="title" required placeholder="e.g., Grocery Shopping">
+                </div>
+                <div class="form-group">
+                    <label for="amount">Amount ($)</label>
+                    <input type="number" id="amount" step="0.01" name="amount" required placeholder="0.00">
+                </div>
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" name="category">
+                        <option value="Food">Food</option>
+                        <option value="Rent/Bills">Rent & Bills</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Transport">Transportation</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Add Expense</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>Expense Log</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Whole Foods Market</td>
+                        <td><span class="badge food">Food</span></td>
+                        <td class="amount">$45.50</td>
+                    </tr>
+                    <tr>
+                        <td>Netflix Subscription</td>
+                        <td><span class="badge entertainment">Entertainment</span></td>
+                        <td class="amount">$15.99</td>
+                    </tr>
+                    <tr>
+                        <td>Gas Station</td>
+                        <td><span class="badge transport">Transport</span></td>
+                        <td class="amount">$32.00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>
