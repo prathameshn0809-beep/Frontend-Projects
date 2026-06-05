@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Payroll Management Dashboard</title>
+    <style>
+        :root {
+            --bg-workspace: #f1f5f9;
+            --panel-color: #ffffff;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --accent-blue: #2563eb;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --border-line: #cbd5e1;
+        }
+
+        body {
+            background-color: var(--bg-workspace);
+            color: var(--text-dark);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 24px;
+        }
+
+        .wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .header {
+            margin-bottom: 32px;
+        }
+        .header h1 { margin: 0 0 8px 0; font-size: 28px; }
+        .header p { margin: 0; color: var(--text-muted); font-size: 14px; }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        @media (min-width: 850px) {
+            .main-content { grid-template-columns: 1fr 2fr; }
+        }
+
+        .panel {
+            background: var(--panel-color);
+            border: 1px solid var(--border-line);
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .panel h2 {
+            font-size: 18px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--bg-workspace);
+        }
+
+        .field {
+            margin-bottom: 16px;
+        }
+        .field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .field input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-line);
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        .grid-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .action-btn {
+            background: var(--accent-blue);
+            color: white;
+            font-weight: 600;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s;
+            margin-top: 8px;
+        }
+        .action-btn:hover { background: #1d4ed8; }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            font-size: 14px;
+            border-bottom: 1px solid var(--border-line);
+        }
+        th { background: var(--bg-workspace); color: var(--text-dark); font-weight: 600; }
+
+        .tag {
+            background: #e2e8f0;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .font-bold { font-weight: bold; }
+        .text-danger { color: var(--danger); }
+        .text-success { color: var(--success); }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <header class="header">
+            <h1>📊 Enterprise Payroll Dashboard</h1>
+            <p>System Status: Active | Financial Period: Current Month</p>
+        </header>
+
+        <main class="main-content">
+            <section class="panel">
+                <h2>Onboard New Employee</h2>
+                <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Frontend tracking template active. Connect Java servlet to process updates.');">
+                    <div class="field">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required placeholder="Alice Smith">
+                    </div>
+                    <div class="field">
+                        <label for="role">Department Role</label>
+                        <input type="text" id="role" name="role" required placeholder="Software Engineer">
+                    </div>
+                    <div class="grid-fields">
+                        <div class="field">
+                            <label for="baseSalary">Base Salary ($)</label>
+                            <input type="number" id="baseSalary" step="0.01" name="baseSalary" required placeholder="7500.00">
+                        </div>
+                        <div class="field">
+                            <label for="deductions">Deductions ($)</label>
+                            <input type="number" id="deductions" step="0.01" name="deductions" required placeholder="450.00">
+                        </div>
+                    </div>
+                    <button type="submit" class="action-btn">Process Contract & Onboard</button>
+                </form>
+            </section>
+
+            <section class="panel">
+                <h2>Active Payroll Roster</h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Employee</th>
+                                <th>Role</th>
+                                <th>Base Pay</th>
+                                <th>Deductions</th>
+                                <th>Net Pay Out</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#101</td>
+                                <td class="font-bold">Sarah Jenkins</td>
+                                <td><span class="tag">Engineering</span></td>
+                                <td>$8,200.00</td>
+                                <td class="text-danger">-$620.00</td>
+                                <td class="text-success font-bold">$7,580.00</td>
+                            </tr>
+                            <tr>
+                                <td>#102</td>
+                                <td class="font-bold">Marcus Vance</td>
+                                <td><span class="tag">Design</span></td>
+                                <td>$6,400.00</td>
+                                <td class="text-danger">-$480.00</td>
+                                <td class="text-success font-bold">$5,920.00</td>
+                            </tr>
+                            <tr>
+                                <td>#103</td>
+                                <td class="font-bold">Elena Rostova</td>
+                                <td><span class="tag">Marketing</span></td>
+                                <td>$5,900.00</td>
+                                <td class="text-danger">-$390.00</td>
+                                <td class="text-success font-bold">$5,510.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>
